@@ -1,7 +1,7 @@
 {
   "name": "@tinyforge/dsh-theme",
-  "description": "Festival wallpapers, one local wallpaper upload saved inline as WebP, frosted glass, transparency controls, and custom palettes for DSH Web and desktop; requires DSH >=0.2.1-rc.3 <0.3.0 or 0.2.2-alpha.2. Custom remote wallpapers connect to their image host.",
-  "version": "1.2.7",
+  "description": "Festival wallpapers, one local wallpaper upload saved inline as WebP, frosted glass, transparency controls, and custom palettes for DSH Web and desktop; requires DSH >=0.2.1-rc.3 <0.4.0. Custom remote wallpapers connect to their image host.",
+  "version": "1.2.8",
   "author": {
     "name": "phoenixlucky",
     "url": "https://github.com/phoenixlucky"
@@ -70,14 +70,14 @@
   ],
   "license": "MIT",
   "engines": {
-    "dsh": ">=0.2.1-rc.3 <0.3.0 || =0.2.2-alpha.2"
+    "dsh": ">=0.2.1-rc.3 <0.4.0-0"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "~3.18.6-alpha.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.0.5 || =4.0.6-alpha.1",
-    "@deepseek-ai/dsh-client-ui-theme": ">=0.2.1-rc.3 <0.3.0 || =0.2.2-alpha.2"
+    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0",
+    "@deepseek-ai/dsh-client-ui-theme": ">=0.2.1-rc.3 <0.4.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -88,8 +88,8 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "~4.0.5 || =4.0.6-alpha.1",
-    "@deepseek-ai/dsh-client-ui-theme": ">=0.2.1-rc.3 <0.3.0 || =0.2.2-alpha.2",
+    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0",
+    "@deepseek-ai/dsh-client-ui-theme": ">=0.2.1-rc.3 <0.4.0-0",
     "@deepseek-ai/schemastery": "~3.18.6-alpha.1"
   },
   "dsh": {
