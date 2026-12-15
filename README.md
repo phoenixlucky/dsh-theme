@@ -13,6 +13,10 @@ kind: "package-bundle"
 
 English | [中文](README.zh.md)
 
+## Listing statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 ## Summary
 
 WJ Dreamlight adds eight selectable festival themes, matching wallpapers, palettes, and previews to DSH Web and desktop clients. It also provides transparency controls and a reusable theme interface for custom themes. Golden God of Wealth adds gold accents, glass surfaces, a licensed display font, and light effects. The bundle and selected theme stay with the profile when DSH is upgraded. Using a custom remote wallpaper connects the client to the image host.
