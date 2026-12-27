@@ -1,5 +1,5 @@
 ---
-description: "Holiday wallpapers, theme effects, transparency controls, and custom themes for DSH Web and desktop. Requires DSH >=0.2.1-rc.3 <0.4.0; custom remote wallpapers connect to their image host."
+description: "Holiday wallpapers, theme effects, transparency controls, and custom themes for DSH Web and desktop. Requires DSH >=0.2.1-rc.3 <0.5.0; custom remote wallpapers connect to their image host."
 kind: "package-bundle"
 ---
 
@@ -53,13 +53,13 @@ WJ Dreamlight adds eight selectable festival themes, matching wallpapers, palett
 Choose one installation method for your DSH Web or desktop profile:
 
 - **Official:** Open **Settings → Plugins → More → Official**, find **WJ Dreamlight**, then install and enable it.
-- **npm registry:** Run `dsh plugin --profile desktop add @tinyforge/dsh-theme@1.2.8`.
+- **npm registry:** Run `dsh plugin --profile desktop add @tinyforge/dsh-theme@1.2.9`.
 - **From this Git repository:** Run `dsh plugin --profile desktop add git+https://github.com/phoenixlucky/dsh-theme.git#main`.
 - **Local copy:** From a checkout, run `node scripts/install-plugin.mjs --profile desktop --local <path-to-this-checkout>`.
 
 On Windows, `dsh plugin remove` rewrites the profile's dependency files but can leave the `link:` junction in `node_modules`, and the next registry install of the same name then fails with `EPERM`: pnpm follows that junction into the checkout and needs a cross-drive symbolic link the account may not be allowed to create. `scripts/install-plugin.mjs` clears such a leftover link first — only the reparse point, never the checkout — and then installs through `dsh plugin add`, taking `--version` or `--local`; `--dry-run` reports what it would do.
 
-The current package id is `@tinyforge/dsh-theme` and the latest version published to npm is `1.2.8`. The bundle supports DSH `0.2.1-rc.3` and later releases below `0.4.0`, verified on `0.2.2-rc.5` and `0.3.0-rc.1`. Its `@deepseek-ai/dsh-client-ui-theme` peer dependency accepts the matching compatible releases; that version is not this bundle's install version. Install through `dsh plugin` so Harness records the bundle in the profile.
+The current package id is `@tinyforge/dsh-theme` and the latest version published to npm is `1.2.9`. The bundle supports DSH `0.2.1-rc.3` and later releases below `0.5.0`, verified in the UI on `0.2.2-rc.5` and `0.3.0-rc.1`; `0.4.0-rc.1` is admitted by the widened range after a static check of its theme exports and config contract, not yet exercised in the UI, so the "DSH tested up to" badge still reads `0.3.0-rc.1`. Its `@deepseek-ai/dsh-client-ui-theme` peer dependency accepts the matching compatible releases; that version is not this bundle's install version. Install through `dsh plugin` so Harness records the bundle in the profile.
 
 Open **Settings → Themes & wallpaper** — the gallery has a Settings page of its own, next to General — to browse the eight themes and use the **Background & effects** sliders: separate 0–100% background transparency for the sidebar and conversation area, plus a **frosted-glass** strength that applies to every wallpaper theme, built-ins included. Select a card to preview its wallpaper, then choose **Apply theme** to switch; the theme and transparency values are saved in the `dsh-theme` plugin configuration for the current profile and restored after restart on clients that load this Web plugin. Because the built-in palette setting stores only light, dark, and system, a wallpaper theme id stays an in-process choice: whenever the Host re-adopts its palette from a settings update, the plugin re-applies the saved theme, while choosing light, dark, or system in Appearance replaces the wallpaper. At 0%, the original theme surfaces are preserved; above that each slider is the share of wallpaper that shows through its own area, and the two stay independent. The Windows desktop window frame used to be painted with the sidebar fill under the conversation column, which made the sidebar slider move the conversation area; the plugin now clears just that frame and corrects for the Host painting each fill twice, so a 13% slider really is 13% wallpaper. The gallery also follows the host theme settings for light, dark, and system, and saves whichever of the three you pick, so a restart keeps that palette instead of falling back to the system setting. Enabling the bundle preserves the current theme preference, including `system`; choose Golden God of Wealth from the gallery to apply it. Disabling the bundle removes the gallery, its eight themes, and their assets, while the built-in light, dark, and system palettes remain available. Existing `official-vip-dream` preferences migrate to Golden God of Wealth.
 
@@ -88,7 +88,7 @@ The effect layer reads `--dsh-theme-accent` and `--dsh-theme-surface` from the r
 
 ## Supported versions
 
-This bundle targets DSH `0.2.1-rc.3` and later releases below `0.4.0` whose `dsh-client-ui-theme` exports the external theme metadata fields — `0.2.x` built against `cordis` 4.1 and `0.3.x` built against `cordis` 4.2. It is verified on `0.2.2-rc.5` and `0.3.0-rc.1`; a DSH release outside those ranges needs a compatible bundle release.
+This bundle targets DSH `0.2.1-rc.3` and later releases below `0.5.0` whose `dsh-client-ui-theme` exports the external theme metadata fields — `0.2.x` built against `cordis` 4.1, `0.3.x` built against `cordis` 4.2, and `0.4.x` built against `cordis` 4.3, which the cordis peer range now also accepts. It is verified in the UI on `0.2.2-rc.5` and `0.3.0-rc.1`; `0.4.0-rc.1` is declared from the static comparison only (its `dsh-client-ui-theme` exports and declaration signatures show no breaking change against 0.3.0-rc.5, cordis 4.3.0 only adds an export, and the client module system still uses the existing bundle format) and awaits a real UI pass. A DSH release outside those ranges needs a compatible bundle release.
 
 ## License
 
